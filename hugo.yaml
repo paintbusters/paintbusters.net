@@ -1,3 +1,34 @@
 baseURL: https://www.paintbusters.net/
 locale: en-us
 title: Paintbusters
+
+disableKinds:
+  - taxonomy
+  - term
+  - rss
+
+params:
+  description: Paintbusters offers interior and exterior painting, power washing, pressure washing, deck and fence refinishing, and concrete cleaning.
+  keywords: painting,pressure,power,washing,fences,decks,interior,exterior,concrete,cedar
+  phone: "(618) 558-5813"
+  email: info@paintbusters.net
+  facebook: https://www.facebook.com/paintingandpowerwash/
+
+menus:
+  main:
+    - name: Home
+      pageRef: /
+      weight: 1
+    - name: About
+      pageRef: /about
+      weight: 2
+  footer:
+    - name: Exteriors
+      pageRef: /exterior
+      weight: 1
+    - name: Interiors
+      pageRef: /interior
+      weight: 2
+    - name: Power Washing
+      pageRef: /power-washing
+      weight: 3
