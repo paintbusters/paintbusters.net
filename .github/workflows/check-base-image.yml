@@ -1,6 +1,7 @@
 name: Check nginx base image
 
 on:
+  workflow_dispatch:
   repository_dispatch:
     types: [cron-update-trigger]
 
