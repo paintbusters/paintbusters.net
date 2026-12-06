@@ -1,0 +1,20 @@
+# Example Traefik labels for redirecting legacy .php URLs (301) to the new
+# pretty URLs. Adjust the router name, host and entrypoint to match your setup.
+# Note: `$` must be written as `$$` in compose labels.
+services:
+  paintbusters:
+    build: .
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.paintbusters.rule=Host(`www.paintbusters.net`)
+      - traefik.http.routers.paintbusters.entrypoints=websecure
+      - traefik.http.routers.paintbusters.tls=true
+      - traefik.http.services.paintbusters.loadbalancer.server.port=80
+      # Order matters: index.php must be handled before the generic rule.
+      - traefik.http.routers.paintbusters.middlewares=php-index,php-pages
+      - traefik.http.middlewares.php-index.redirectregex.regex=^(https?://[^/]+)/index\.php(\?.*)?$$
+      - traefik.http.middlewares.php-index.redirectregex.replacement=$${1}/$${2}
+      - traefik.http.middlewares.php-index.redirectregex.permanent=true
+      - traefik.http.middlewares.php-pages.redirectregex.regex=^(https?://[^/]+)/([A-Za-z0-9_-]+)\.php(\?.*)?$$
+      - traefik.http.middlewares.php-pages.redirectregex.replacement=$${1}/$${2}/$${3}
+      - traefik.http.middlewares.php-pages.redirectregex.permanent=true

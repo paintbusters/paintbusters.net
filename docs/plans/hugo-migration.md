@@ -131,12 +131,57 @@ Dockerfile, nginx/default.conf    # deployment (Phase 5)
 
 **Phase 5: Deployment artifacts**
 10. `Dockerfile`: multi-stage. Stage one runs `hugo --minify` with Hugo pinned to v0.171.0. Stage two copies `public/` into `nginx:alpine`.
-11. `nginx/default.conf`: `error_page 404 /404.html;`, `absolute_redirect off;` (so the `/about` → `/about/` redirect doesn't leak the container port), and the `.php` → `text/html` location.
+11. `nginx/default.conf`: `error_page 404 /404.html;`, `absolute_redirect off;` (so the `/about` → `/about/` redirect doesn't leak the container port). ~~and the `.php` → `text/html` location~~ **Dropped, see Implementation Notes (alias output is a directory, so the rule can never match).**
 12. Add the Traefik labels/dynamic config for the `php-index` + `php-pages` middlewares on the router (example in the README or compose snippet).
 
 **Phase 6: Production verification**
 13. `docker build` and run locally, then curl:
     - `curl -I /about.php` → `301 Location: /about/` (via Traefik), or `200` meta-refresh direct to nginx
+    - (Direct to nginx, `/about.php` returns a `301` to `/about.php/`, which then serves the meta-refresh page. See Implementation Notes.)
     - `curl -I /nope` → `404` with the custom page
     - `curl -I /img/fence-stain.jpg` → `200`
 14. After go-live, archive or remove `old-php-site/` (it is currently untracked).
+
+---
+
+## Implementation Notes & Deviations (Phases 1–5)
+
+Status: Phases 1–5 are implemented, and each was committed separately on the `hugo-migration` branch (Phase 5 is written but uncommitted at the time of writing).
+Phase 4 was only partly verified, and Phases 5–6 have **not been run**. The machine used had no PHP, Docker or nginx.
+
+### Deviation: the nginx `.php` location was dropped (Section 3 layer 2, Phase 5 step 11)
+The plan assumed Hugo writes each alias as a plain file (`public/about.php`) and that nginx would offer it as a download without a MIME type. In Hugo 0.171 each alias is written as a **directory**: `public/about.php/index.html`, containing a meta-refresh and `rel=canonical` to the new URL.
+
+Consequences:
+- A request for `/about.php` is a directory request, so nginx answers `301 → /about.php/` (relative, thanks to `absolute_redirect off`). It then serves `index.html` as `text/html`.
+- The URL never ends in `.php` when it is served, so `location ~ \.php$ { default_type text/html; }` could never match. It was **not** added.
+- The fallback therefore still works without any `.php`-specific config. The Traefik 301 remains the primary mechanism.
+- **To verify in Phase 6:** `curl -IL <container>/about.php` should end at a `200 text/html` page that points to `/about/`.
+
+### Other deviations and additions
+- **Menus and params (Phase 1):** `params.description` and `params.keywords` were copied verbatim from the old `header.inc`. `menus.main`/`menus.footer` use `pageRef` as planned.
+- **Per-page descriptions (Phase 3):** the plan called for per-page descriptions but didn't supply them. Descriptions for About, Exteriors, Interiors and Power Washing were newly written, so review the wording. The home page falls back to the site description.
+- **Text normalization (Phase 3):** hard-wrapped paragraphs were rejoined, and double spaces after periods were collapsed. The wording is otherwise verbatim.
+- **Frontmatter schema** used by the layouts:
+  - `_index.md`: `features[]` with `title`, `image`, `alt`, `link`, `text`
+  - `cards.html`: `lead`, `cards[]` with `title`, `image`, `alt`, `text`
+  - `sections.html`: `lead`, `sections[]` with `title`, `image`, `alt`, `text`. The image side alternates by index parity, with the image on the left for even indices.
+  - `single.html`: optional `image` and `imageAlt`
+- **404 page:** `layouts/404.html` takes its text from `error-404.php`. Hugo's default 404 title ("404 Page not found | Paintbusters") is used in `<title>`.
+- **Extra files not in the plan:**
+  - `.dockerignore`: excludes `.git`, `old-php-site`, `docs`, `public` and similar.
+  - `docker-compose.example.yml`: the Traefik label example for step 12. It has `$` escaped as `$$` and the middleware order from Section 3.
+- **nginx addition:** `location = /404.html { internal; }` stops the error page being fetched directly. This is untested.
+- **Dockerfile:** assumes the image `ghcr.io/gohugoio/hugo:v0.171.0` exists. This is untested.
+
+### Verified so far
+- `hugo` and `hugo --minify` build with no errors or warnings, producing 7 pages and 5 alias files.
+- Under `hugo server`, all 5 pages and `/img/fence-stain.jpg` return 200, `/nope` returns 404, and `/about.php` returns 301.
+- No generated `index.html` links to a `.php` URL. A script found no broken root-absolute links.
+- `sitemap.xml` lists only the 5 new URLs, and every page has a unique `<title>` and canonical link.
+- The navbar `active`/`aria-current` state is correct on `/about/`.
+
+### Still open
+- Visual and responsive comparison with the old site: navbar collapse toggle, Font Awesome icons, and desktop and mobile layouts (Phase 4 step 8).
+- Phase 5 artifacts: `docker build`, the nginx config and the Traefik YAML have never been run or syntax-checked.
+- Phase 6: all production verification, and archiving or removing `old-php-site/`.
