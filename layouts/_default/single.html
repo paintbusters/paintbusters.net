@@ -1,0 +1,13 @@
+{{ define "main" }}
+      <div class="container">
+        <div class="row">
+          <div class="col">
+            <h1>{{ .Title }}</h1>
+            {{- with .Params.image }}
+            <img class="img-fluid float-right pl-4" src="{{ . | relURL }}" alt="{{ $.Params.imageAlt }}">
+            {{- end }}
+            {{ .Content }}
+          </div>
+        </div>
+      </div>
+{{ end }}

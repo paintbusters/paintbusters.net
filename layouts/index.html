@@ -1,0 +1,14 @@
+{{ define "main" }}
+      <div class="container text-center">
+        <div class="row">
+          {{- range .Params.features }}
+          <div class="col my-4">
+            <img class="rounded-circle my-4" src="{{ .image | relURL }}" alt="{{ .alt }}" width="320" height="240">
+            <h2>{{ .title }}</h2>
+            <p>{{ .text }}</p>
+            <p><a class="btn btn-secondary" href="{{ .link | relURL }}" role="button">More &raquo;</a></p>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+{{ end }}

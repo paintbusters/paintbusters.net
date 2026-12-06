@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+      <a class="navbar-brand d-md-none" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          {{- $page := . }}
+          {{- range site.Menus.main }}
+          {{- $current := $page.IsMenuCurrent "main" . }}
+          <li class="nav-item">
+            <a class="nav-link{{ if $current }} active{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ if eq .URL "/" }}<span class="fas fa-home"></span> {{ end }}{{ .Name }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </nav>
+
+    <div class="jumbotron">
+      <div class="container">
+        <div class="row">
+          <div class="col">
+            <div class="d-md-none">
+              <p class="h1">Painting and Power Washing</p>
+            </div>
+            <div class="d-none d-md-block">
+              <h1>{{ site.Title }}</h1>
+              <p class="text-muted">Painting and Power Washing</p>
+            </div>
+          </div>
+          <div class="col text-sm-right align-self-center">
+            <p><span class="fas fa-phone"></span> {{ site.Params.phone }}</p>
+            <p><span class="fas fa-envelope"></span> <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
