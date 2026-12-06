@@ -11,6 +11,10 @@ on:
       - '**/.gitignore'
       - '**/README.md'
 
+permissions:
+  contents: read    # actions/checkout
+  packages: write   # push image to ghcr.io
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
