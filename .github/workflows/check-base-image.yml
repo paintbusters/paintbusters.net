@@ -47,7 +47,7 @@ jobs:
   rebuild:
     needs: check
     if: needs.check.outputs.changed == 'true'
-    uses: ./.github/workflows/build.yml
+    uses: ./.github/workflows/build-deploy.yml
     permissions:
       contents: read
       packages: write
