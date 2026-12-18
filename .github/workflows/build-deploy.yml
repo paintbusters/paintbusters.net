@@ -114,6 +114,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - name: Trigger watchtower
@@ -122,4 +123,4 @@ jobs:
           TOKEN: ${{ secrets.WATCHTOWER_TOKEN }}
           ENDPOINT: ${{ secrets.WATCHTOWER_ENDPOINT }}
         run: |
-          curl -X POST -i -H "Authorization: Bearer $TOKEN" $ENDPOINT
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" "$ENDPOINT"
