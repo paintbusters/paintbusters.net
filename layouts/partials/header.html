@@ -9,7 +9,7 @@
           {{- range site.Menus.main }}
           {{- $current := $page.IsMenuCurrent "main" . }}
           <li class="nav-item">
-            <a class="nav-link{{ if $current }} active{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ if eq .URL "/" }}<span class="fas fa-home"></span> {{ end }}{{ .Name }}</a>
+            <a class="nav-link{{ if $current }} active{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ if eq .URL "/" }}{{ partial "icon.html" "home" }} {{ end }}{{ .Name }}</a>
           </li>
           {{- end }}
         </ul>
@@ -29,8 +29,8 @@
             </div>
           </div>
           <div class="col text-sm-right align-self-center">
-            <p><span class="fas fa-phone"></span> {{ partial "phone.html" . }}</p>
-            <p><span class="fas fa-envelope"></span> <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+            <p>{{ partial "icon.html" "phone" }} {{ partial "phone.html" . }}</p>
+            <p>{{ partial "icon.html" "envelope" }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
           </div>
         </div>
       </div>

@@ -4,8 +4,8 @@
           <div class="col-12 col-md">
             <h5>Contact</h5>
             <ul class="list-unstyled text-small">
-              <li><span class="fas fa-phone"></span> {{ partial "phone.html" . }}</li>
-              <li><span class="fas fa-envelope"></span> <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
+              <li>{{ partial "icon.html" "phone" }} {{ partial "phone.html" . }}</li>
+              <li>{{ partial "icon.html" "envelope" }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
             </ul>
           </div>
           <div class="col-12 col-md">
@@ -18,7 +18,7 @@
           </div>
           <div class="col-12 col-md">
             <h5>Social Media</h5>
-            <a href="{{ site.Params.facebook }}"><span class="fab fa-facebook"></span> Facebook</a>
+            <a href="{{ site.Params.facebook }}">{{ partial "icon.html" "facebook" }} Facebook</a>
           </div>
         </div>
       </footer>
