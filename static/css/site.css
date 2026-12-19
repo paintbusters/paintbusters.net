@@ -1,0 +1,3 @@
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+.nav-link:hover, .navbar-brand:hover, .btn:hover { text-decoration: none; }
