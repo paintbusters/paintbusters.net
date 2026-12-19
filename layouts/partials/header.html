@@ -1,22 +1,24 @@
 <nav class="navbar navbar-expand-md navbar-dark bg-dark">
-      <a class="navbar-brand d-md-none" href="{{ "/" | relURL }}">{{ site.Title }}</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav">
-          {{- $page := . }}
-          {{- range site.Menus.main }}
-          {{- $current := $page.IsMenuCurrent "main" . }}
-          <li class="nav-item">
-            <a class="nav-link{{ if $current }} active{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ if eq .URL "/" }}{{ partial "icon.html" "home" }} {{ end }}{{ .Name }}</a>
-          </li>
-          {{- end }}
-        </ul>
+      <div class="container-fluid">
+        <a class="navbar-brand d-md-none" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            {{- $page := . }}
+            {{- range site.Menus.main }}
+            {{- $current := $page.IsMenuCurrent "main" . }}
+            <li class="nav-item">
+              <a class="nav-link{{ if $current }} active{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ if eq .URL "/" }}{{ partial "icon.html" "home" }} {{ end }}{{ .Name }}</a>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
       </div>
     </nav>
 
-    <div class="jumbotron">
+    <div class="bg-body-tertiary py-4 py-md-5 mb-4">
       <div class="container">
         <div class="row">
           <div class="col">
@@ -25,10 +27,10 @@
             </div>
             <div class="d-none d-md-block">
               <h1>{{ site.Title }}</h1>
-              <p class="text-muted">Painting and Power Washing</p>
+              <p class="text-body-secondary">Painting and Power Washing</p>
             </div>
           </div>
-          <div class="col text-sm-right align-self-center">
+          <div class="col text-sm-end align-self-center">
             <p>{{ partial "icon.html" "phone" }} {{ partial "phone.html" . }}</p>
             <p>{{ partial "icon.html" "envelope" }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
           </div>
