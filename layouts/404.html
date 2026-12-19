@@ -3,8 +3,14 @@
         <div class="row">
           <div class="col">
             <h1>Page Not Found</h1>
-            <p>The requested page was not found.  We have recently redesigned the website and many
-               of the pages have moved.</p>
+            <p>Sorry, we couldn't find that page. Try one of these instead:</p>
+            <ul>
+              <li><a href="{{ "/" | relURL }}">Home</a></li>
+              <li><a href="{{ (site.GetPage "/exterior").RelPermalink }}">Exteriors</a></li>
+              <li><a href="{{ (site.GetPage "/interior").RelPermalink }}">Interiors</a></li>
+              <li><a href="{{ (site.GetPage "/power-washing").RelPermalink }}">Power Washing</a></li>
+              <li><a href="{{ (site.GetPage "/about").RelPermalink }}">About</a></li>
+            </ul>
           </div>
         </div>
       </div>

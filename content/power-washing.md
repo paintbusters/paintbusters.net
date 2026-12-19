@@ -20,7 +20,7 @@ sections:
     image: /img/deck-cleaning.jpg
     alt: Deck Cleaning
     text: >-
-      We use only up to date cleaning chemicals to insure we can clean or prep your project
+      We use only up-to-date cleaning chemicals to ensure we can clean or prep your project
       in an efficient, safe, and timely manner.
   - title: Concrete Cleaning
     image: /img/concrete-cleaning.jpg
